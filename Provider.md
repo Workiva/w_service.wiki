@@ -1,0 +1,7 @@
+Providers are the entry point for sending and receiving data messages that handle the transport-specific details. For example, an `HttpProvider` would utilize an HTTP transport implementation ([`w_transport`](https://github.com/Workiva/w_transport)) to send HTTP requests and handle their responses, whereas a `SocketProvider` would utilize a WebSocket transport implementation to send and receive data.
+
+_**Note:** It's important to note the difference between a provider, found here in `w_service`, and a transport implementation like those found in [`w_transport`](https://github.com/Workiva/w_transport): Providers don't interact directly with transport protocols to send data, they utilize the transport implementations to do so. In other words, the transport classes provide an abstraction layer over transport protocols like HTTP and WebSocket that the Providers then build on top of in order to deliver more control via more robust APIs._
+
+As a general rule, providers should not be concerned with data transformation or traffic shaping logic; that responsibility is delegated to the **Interceptors** wherever possible.
+
+Providers do not have to be tied to a particular transport protocol - they could be composed of other providers. As an example, a more comprehensive provider may dispatch messages to a `SocketProvider` for primary transport, with a fallback to an `HttpProvider` should failures occur.

@@ -1,13 +1,10 @@
-
-# Overview of Concepts
-
 `w_service` includes ready to use classes for immediate consumption and is built with extensibility and composability in mind for more customized applications. It makes data transformation and traffic shaping easy by leveraging the interceptor pattern to compose independent pieces of logic into a single workflow for every single service message.
 
 This is accomplished through the use of **Providers**, **Interceptors**, and an **InterceptorManager**.
 
 <br>
 
-## `Provider`
+### `Provider`
 
 Providers are the entry point for sending and receiving data messages that handle the transport-specific details. For example, an `HttpProvider` would utilize an HTTP transport implementation ([`w_transport`](https://github.com/Workiva/w_transport)) to send HTTP requests and handle their responses, whereas a `SocketProvider` would utilize a WebSocket transport implementation to send and receive data.
 
@@ -19,7 +16,7 @@ Providers do not have to be tied to a particular transport protocol - they could
 
 <br>
 
-## `Interceptor`
+### `Interceptor`
 
 Interceptors are leveraged by providers and are where the message preparation, data transformation, and traffic shaping logic should occur. There are two types of messages: outgoing and incoming. For HTTP, this would be a request followed by a response. For Sockets, outgoing data and incoming data may be related or independent; one does not necessitate the other.
 
@@ -31,7 +28,7 @@ The application of these interceptors is controlled by the **InterceptorManager*
 
 <br>
 
-## `InterceptorManager`
+### `InterceptorManager`
 
 The logic of an interceptor will likely differ based on whether the message is outgoing or incoming. Additionally, interceptors can either complete or reject at any point, meaning that messages can be in a successful or a rejected state.
 
